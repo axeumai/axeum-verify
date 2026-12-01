@@ -260,7 +260,7 @@
 
 <div class="controls">
   <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
-  <button type="button" class="btn btn-secondary" onclick="history.back()">← Back</button>
+  <button type="button" class="btn btn-secondary" onclick="goBack()">← Back</button>
   <span class="receipt-hint" id="receiptDisplay"></span>
 </div>
 
@@ -317,6 +317,13 @@
   const receiptId = params.get('id') || 'RCP-mt05uoxo-6340c2af44b9f5ed';
   const verifyUrl = `https://verify.axeumai.com/?id=${encodeURIComponent(receiptId)}`;
 
+  // "Open Full Seal Page" opens this page in a new tab, so there is no history entry
+  // to go back to and history.back() does nothing. Go back when there is somewhere to
+  // go; otherwise land on the verifier with this receipt loaded.
+  function goBack() {
+    if (document.referrer && history.length > 1) history.back();
+    else window.location.href = `/?id=${encodeURIComponent(receiptId)}`;
+  }
   // Display
   document.getElementById('receiptDisplay').textContent = receiptId;
   document.getElementById('receiptIdDark').textContent = receiptId;
