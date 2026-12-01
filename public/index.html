@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Execution Receipts™ Verification — Axeum Technologies</title>
+  <title>Receipt of Record™ Verification — Axeum Technologies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -127,14 +127,7 @@
 
     .hero-title span {
       color: var(--copper-ink);
-      /* The mark must never break across lines — a specimen showing
-         "Execution" on one line and "Receipt™" on the next is a weaker
-         showing of the mark as a single unit. */
-      white-space: nowrap;
     }
-
-    /* The mark itself — all caps. */
-    .hero-title span.mark { letter-spacing: 0; }
 
     .hero-sub {
       font-family: var(--mono);
@@ -749,9 +742,6 @@
       header { padding: 16px 24px; }
       .header-tag { display: none; }
       .hero { padding: 48px 24px 40px; }
-      /* The mark must hold unbroken at 375px; Plex caps are wider than the old
-         Cormorant, so the mark steps down inside the H1. */
-      .hero-title span.mark { font-size: 0.78em; }
       .options { grid-template-columns: 1fr; }
       .result-wrap { padding: 0 24px; }
       .checks-grid { grid-template-columns: repeat(2, 1fr); }
@@ -773,10 +763,10 @@
 <section class="hero">
   <div class="hero-date" id="heroDate"></div>
   <div class="hero-eyebrow">Independent Verification</div>
-  <h1 class="hero-title">Verify <span id="heroWord" class="mark">EXECUTION RECEIPTS&trade;</span>.<br>No account required.</h1>
+  <h1 class="hero-title">Verify <span id="heroWord" class="mark">a Receipt of Record&trade;</span>.<br>No account required.</h1>
   <p class="hero-sub">Hardware-signed &nbsp;·&nbsp; RSA-4096 &nbsp;·&nbsp; FIPS 140-2 &nbsp;·&nbsp; FRE 902(14) self-authenticating</p>
   <div class="mode-toggle">
-    <button type="button" class="mode-btn active" id="modeReceipt" onclick="setMode('receipt')"><strong>EXECUTION RECEIPTS&trade;</strong></button>
+    <button type="button" class="mode-btn active" id="modeReceipt" onclick="setMode('receipt')"><strong>Receipt of Record&trade;</strong></button>
     <button type="button" class="mode-btn" id="modeClaim" onclick="setMode('claim')">Claim &nbsp;·&nbsp; Visit Spine</button>
   </div>
   <div class="search-wrap">
@@ -784,7 +774,7 @@
       class="search-input"
       id="receiptInput"
       type="text"
-      placeholder="Enter Execution Receipt ID — e.g. RCP-mt05uoxo-6340c2af44b9f5ed"
+      placeholder="Enter Receipt of Record ID — e.g. RCP-mt05uoxo-6340c2af44b9f5ed"
       autocomplete="off"
       spellcheck="false"
     />
@@ -797,21 +787,21 @@
   <a class="option-card" href="#" onclick="runDemo(); return false;">
     <div class="option-num">01 &nbsp;·&nbsp; Live Proof</div>
     <div class="option-title">Verify a<br>Production Receipt</div>
-    <div class="option-desc">A real Execution Receipt from axeumOS production. Hardware-signed on the HSM. Verifiable right now.</div>
+    <div class="option-desc">A real Receipt of Record from axeumOS production. Hardware-signed on the HSM. Verifiable right now.</div>
     <div class="option-url">verify.axeumai.com/RCP-mt05uoxo-6340c2af44b9f5ed</div>
   </a>
 
   <a class="option-card" href="#" onclick="document.getElementById('receiptInput').focus(); return false;">
     <div class="option-num">02 &nbsp;·&nbsp; Any Receipt</div>
     <div class="option-title">Enter Any<br>Receipt ID</div>
-    <div class="option-desc">Paste any Execution Receipt ID from any Axeum pillar. Up to 6 cryptographic checks run in real time — every one that applies to that receipt.</div>
+    <div class="option-desc">Paste any Receipt of Record ID from any Axeum pillar. Up to 6 cryptographic checks run in real time — every one that applies to that receipt.</div>
     <div class="option-url">verify.axeumai.com/{receipt_id}</div>
   </a>
 
   <a class="option-card" href="#" onclick="fetchPublicKey(); return false;">
     <div class="option-num">03 &nbsp;·&nbsp; Public Key</div>
     <div class="option-title">RSA-4096<br>Signing Key</div>
-    <div class="option-desc">The hardware signing key. Verify any Execution Receipt signature offline using standard tools.</div>
+    <div class="option-desc">The hardware signing key. Verify any Receipt of Record signature offline using standard tools.</div>
     <div class="option-url">verify.axeumai.com/key/yubihsm-0x4afb</div>
   </a>
 </div>
@@ -1133,13 +1123,13 @@
     const hw = document.getElementById('heroWord');
     // Dropping "any" from the H1 means claim mode must supply its own plural,
     // or the headline reads "Verify claim." The mark class comes off with it.
-    hw.textContent = m === 'claim' ? 'claims' : 'EXECUTION RECEIPTS™';
+    hw.textContent = m === 'claim' ? 'claims' : 'a Receipt of Record™';
     hw.classList.toggle('mark', m !== 'claim');
     document.getElementById('claimDemo').classList.toggle('visible', m === 'claim');
     const input = document.getElementById('receiptInput');
     input.placeholder = m === 'claim'
       ? 'Paste the spine root from a claim — e.g. sha256:130d984b…'
-      : 'Enter Execution Receipt ID — e.g. RCP-mt05uoxo-6340c2af44b9f5ed';
+      : 'Enter Receipt of Record ID — e.g. RCP-mt05uoxo-6340c2af44b9f5ed';
     input.focus();
   }
 
