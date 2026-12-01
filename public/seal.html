@@ -6,22 +6,33 @@
   <title>Cover Seal — Axeum Technologies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
+    /* AXEUM Brand Identity v3.1. The seal travels on documents, so it carries no state
+       colour: the check count, a glyph and a label say what verification returned. */
     :root {
-      --copper: #C49A6C;
-      --amber:  #D4A04A;
-      --obsidian: #1A1A1A;
-      --ivory: #FAF8F5;
-      --green: #4A7C59;
-      --dim: rgba(26,26,26,0.45);
+      --white: #F5F5F7;
+      --slate: #262D33;
+      --aethel: #404C56;
+      --steel-mid: #B8C1CA;
+      --steel-dark: #586570;
+      --hairline: #D9DEE3;
+      --copper: #B27B5C;
+      --sand: #E2BA9E;
+      --ink: #161C22;
+      --copper-ink: #986447;
+      --sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      --serif: 'Cormorant Garamond', Garamond, Georgia, serif;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #f5f3f0;
-      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--slate);
+      font-family: var(--sans);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -39,47 +50,48 @@
 
     .btn {
       padding: 10px 24px;
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       border: none;
       cursor: pointer;
       border-radius: 2px;
     }
 
-    .btn-primary { background: var(--copper); color: var(--obsidian); }
-    .btn-secondary { background: transparent; color: #666; border: 1px solid #ccc; }
+    /* CTA: Sovereign Copper fill with Ink text. */
+    .btn-primary { background: var(--copper); color: var(--ink); }
+    .btn-secondary { background: transparent; color: var(--slate); border: 1px solid var(--steel-dark); }
 
     .receipt-hint {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #888;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--steel-dark);
       letter-spacing: 0.06em;
     }
 
-    /* ── The seal card ── */
+    /* ── The seal card (dark: Nocturne Slate) ── */
     .seal {
       width: 320px;
-      background: var(--obsidian);
-      border: 1px solid rgba(196,154,108,0.3);
+      background: var(--slate);
+      border: 1px solid var(--aethel);
       border-top: 3px solid var(--copper);
       padding: 24px;
       position: relative;
       overflow: hidden;
     }
 
-    /* subtle A watermark */
+    /* subtle A watermark — the Registrar seal's monogram */
     .seal::after {
       content: 'A';
       position: absolute;
       bottom: -20px;
       right: -8px;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: var(--serif);
       font-size: 120px;
       font-weight: 600;
-      color: rgba(196,154,108,0.06);
+      color: rgba(226,186,158,0.07);
       line-height: 1;
       pointer-events: none;
       -webkit-user-select: none;
@@ -87,12 +99,12 @@
     }
 
     .seal-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
       font-weight: 500;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--copper);
+      color: var(--sand);
       margin-bottom: 14px;
     }
 
@@ -102,22 +114,21 @@
       align-items: flex-start;
     }
 
-    /* QR code */
-    /* See index.html: 33 modules + 2 quiet = 37 across. Box 82 - 6 padding
-       - 2 border = 74 content = exactly 2px per module, an integer scale.
-       .qr-dark was #111, putting a dark ring inside the quiet zone — the
-       single most common reason a phone camera will not lock onto a code. */
+    /* QR code. See index.html: 33 modules + 2 quiet = 37 across. Box 82 - 6 padding
+       - 2 border = 74 content = exactly 2px per module, an integer scale. The padding
+       background MUST be the QR's light colour: a dark ring inside the quiet zone is
+       the single most common reason a phone camera will not lock onto a code. */
     .qr-img {
       width: 82px;
       height: 82px;
       flex-shrink: 0;
-      border: 1px solid rgba(196,154,108,0.2);
+      border: 1px solid var(--hairline);
       padding: 3px;
       display: block;
     }
 
-    .qr-dark  { background: #FAF8F5; }
-    .qr-light { background: #fff; }
+    .qr-dark  { background: var(--white); }
+    .qr-light { background: var(--white); }
 
     .seal-text {
       flex: 1;
@@ -125,34 +136,34 @@
     }
 
     .seal-statement {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: var(--sans);
       font-size: 13px;
       font-weight: 400;
-      color: rgba(250,248,245,0.75);
+      color: var(--white);
       line-height: 1.5;
       margin-bottom: 10px;
     }
 
     .seal-receipt-id {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
       font-weight: 500;
-      color: var(--copper);
-      letter-spacing: 0.08em;
+      color: var(--sand);
+      letter-spacing: 0.06em;
       word-break: break-all;
       margin-bottom: 8px;
     }
 
     .seal-verify {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      color: rgba(250,248,245,0.3);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--steel-mid);
       letter-spacing: 0.06em;
     }
 
     .seal-divider {
       height: 1px;
-      background: rgba(196,154,108,0.15);
+      background: var(--aethel);
       margin: 16px 0 14px;
     }
 
@@ -162,50 +173,43 @@
       align-items: center;
     }
 
-    .seal-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(196,154,108,0.8);
-    }
+    /* Compact lockup artwork (minimum 17px tall on screen). */
+    .seal-brand { display: inline-flex; line-height: 0; }
+    .seal-brand img { height: 20px; width: auto; display: block; }
 
-    /* Trademark symbol — letter-spacing reset to 0 so the symbol stays attached
-       to the mark instead of drifting off it under the inherited tracking. */
     .tm {
       font-size: 0.5em;
       vertical-align: super;
       letter-spacing: 0;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .seal-checks {
       display: flex;
       gap: 4px;
       align-items: center;
+      white-space: nowrap;
     }
 
-    .check-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--green);
+    /* The glyph and the label carry the result; the colour does not. */
+    .check-glyph {
+      font-size: 11px;
+      color: var(--sand);
     }
 
     .checks-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
-      color: rgba(74,124,89,0.8);
-      letter-spacing: 0.08em;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--sand);
+      letter-spacing: 0.06em;
       margin-left: 4px;
     }
 
-    /* ── Also render a light version ── */
+    /* ── Light seal: Architectural White ── */
     .seal-light {
       width: 320px;
-      background: #fff;
-      border: 1px solid rgba(196,154,108,0.4);
+      background: var(--white);
+      border: 1px solid var(--hairline);
       border-top: 3px solid var(--copper);
       padding: 24px;
       position: relative;
@@ -217,29 +221,28 @@
       position: absolute;
       bottom: -20px;
       right: -8px;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: var(--serif);
       font-size: 120px;
       font-weight: 600;
-      color: rgba(196,154,108,0.07);
+      color: rgba(152,100,71,0.08);
       line-height: 1;
       pointer-events: none;
       -webkit-user-select: none;
       user-select: none;
     }
 
-    .seal-light .seal-eyebrow { color: var(--copper); }
-    .seal-light .seal-statement { color: rgba(26,26,26,0.75); }
-    .seal-light .seal-receipt-id { color: var(--copper); }
-    .seal-light .seal-verify { color: rgba(26,26,26,0.35); }
-    .seal-light .seal-divider { background: rgba(196,154,108,0.2); }
-    .seal-light .seal-brand { color: rgba(196,154,108,0.9); }
-
-    /* qrCanvasLight removed — using .qr-img class for both */
+    .seal-light .seal-eyebrow { color: var(--copper-ink); }
+    .seal-light .seal-statement { color: var(--slate); }
+    .seal-light .seal-receipt-id { color: var(--copper-ink); }
+    .seal-light .seal-verify { color: var(--steel-dark); }
+    .seal-light .seal-divider { background: var(--hairline); }
+    .seal-light .check-glyph,
+    .seal-light .checks-label { color: var(--copper-ink); }
 
     .variant-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: #999;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--steel-dark);
       letter-spacing: 0.12em;
       text-transform: uppercase;
       align-self: flex-start;
@@ -276,9 +279,9 @@
   </div>
   <div class="seal-divider"></div>
   <div class="seal-footer">
-    <span class="seal-brand">AXEUM<span class="tm">&trade;</span></span>
+    <span class="seal-brand"><img src="/branding/axeum-lockup-compact_on-nocturne.svg" alt="AXEUM" width="97" height="20" /></span>
     <div class="seal-checks">
-      <div class="check-dot"></div>
+      <span class="check-glyph" aria-hidden="true">&#10003;</span>
       <span class="checks-label" id="checksLabelDark">verifying…</span>
     </div>
   </div>
@@ -299,9 +302,9 @@
   </div>
   <div class="seal-divider"></div>
   <div class="seal-footer">
-    <span class="seal-brand">AXEUM<span class="tm">&trade;</span></span>
+    <span class="seal-brand"><img src="/branding/axeum-lockup-compact_on-white.svg" alt="AXEUM" width="97" height="20" /></span>
     <div class="seal-checks">
-      <div class="check-dot"></div>
+      <span class="check-glyph" aria-hidden="true">&#10003;</span>
       <span class="checks-label" id="checksLabelLight">verifying…</span>
     </div>
   </div>
@@ -332,11 +335,11 @@
   const drawQr = (elId, light) => {
     const el = document.getElementById(elId);
     QRCode.toCanvas(el, verifyUrl,
-      { width: 296, margin: 2, color: { dark: '#1A1A1A', light } },
+      { width: 296, margin: 2, color: { dark: '#161C22', light } },
       () => { el.style.width = '82px'; el.style.height = '82px'; });
   };
-  drawQr('qrCanvas', '#FAF8F5');
-  drawQr('qrCanvasLight', '#ffffff');
+  drawQr('qrCanvas', '#F5F5F7');
+  drawQr('qrCanvasLight', '#F5F5F7');
 
   // The check count MUST come from a live verification, never from static text.
   // This page previously printed "6/6 checks" for every receipt it was ever
@@ -367,7 +370,7 @@
 
       if (data.valid !== true) {
         renderChecks(`${passed}/${performed} checks &nbsp;·&nbsp; NOT VERIFIED`);
-        for (const c of document.querySelectorAll('.check-dot')) c.style.background = '#8B3A3A';
+        for (const c of document.querySelectorAll('.check-glyph')) c.textContent = '\u2715';
         return;
       }
       renderChecks(performed === total
@@ -378,7 +381,7 @@
       // An unreachable verifier is a hold, not a pass — never fall back to a
       // count we did not obtain.
       renderChecks('verification unavailable');
-      for (const c of document.querySelectorAll('.check-dot')) c.style.background = '#D4A04A';
+      for (const c of document.querySelectorAll('.check-glyph')) c.textContent = '\u2014';
     });
 </script>
 
