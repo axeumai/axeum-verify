@@ -527,13 +527,15 @@
       align-items: center;
       gap: 4px;
       font-family: var(--mono);
-      font-size: 9.5px;
+      font-size: 8.5px;
       color: var(--sand);
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       white-space: nowrap;
     }
 
-    .seal-inline-footer { gap: 10px; }
+    /* If the logo and the check count cannot share a line, the count drops under the
+       logo instead of running off the card. */
+    .seal-inline-footer { gap: 6px 10px; flex-wrap: wrap; }
 
     .seal-inline.light .seal-inline-checks { color: var(--copper-ink); }
 
