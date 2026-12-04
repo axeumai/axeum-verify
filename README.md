@@ -30,6 +30,15 @@ npx vercel project inspect axeum-verify   # expect a Git repository section
 
 Falling back to `npx vercel --prod` hides the problem rather than fixing it.
 
+## Brand
+
+The verification UI follows Brand Identity v3.1 (COM-007 v3.1.0). White leads; the
+verification result is an Evidentiary Well (Oxide) where receipt state shows with a
+glyph and a label; software errors (not found, network) are on the light ground in
+Error Burgundy and are not receipt state. Lockup artwork is in `public/branding/`
+(from `AXEUM_Identity_Assets_v3.1.zip`). Do not redraw it. The page says
+"Receipt of Record", not "Execution Receipt" (retired; ERI is now ARI, DEF-001 v1.2.0).
+
 ## Editing the verification UI
 
 `public/index.html` and `public/seal.html` are self-contained (inline CSS/JS).
