@@ -6,30 +6,37 @@
   <title>Receipt of Record™ Verification — Axeum Technologies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
-    /* AXEUM Brand Identity v3.1 (COM-007 v3.1.0 §03-§05). White leads.
-       Plane 1 (Outer Canvas): Architectural White, with Nocturne Slate for the footer.
-       Plane 3 (Evidentiary Well): Oxide — the verification result lives here, and only
+    /* AXEUM Brand Identity v4.0 (COM-007 v4.0.0 §03-§06). One design, two fields.
+       Plane 1 (Outer Canvas): Porcelain, with Obsidian for the footer.
+       Plane 2 (Machined Plate): white cards and platinum buttons.
+       Plane 3 (Evidentiary Well): Oxide. The verification result lives here, and only
        here do the receipt-state colours (RAT-038) appear, always with a glyph and a label.
-       Software errors (network, not found) are NOT receipt state: they sit on the light
-       ground in Error Burgundy. */
+       Software errors (network, not found) are NOT receipt state: they sit on a white
+       plate in Error Burgundy. */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --white: #F5F5F7;
-      --slate: #262D33;
+      --porcelain: #F4F6F9;
+      --plate: #FFFFFF;
+      --obsidian: #0B101D;
+      --obsidian-lift: #16203A;
       --aethel: #404C56;
       --ironclad: #8E9398;
       --steel-light: #E4E8EC;
       --steel-mid: #B8C1CA;
       --steel-dark: #586570;
-      --hairline: #D9DEE3;
-      --copper: #B27B5C;
+      --steel-line: #D5DBE2;
+      --plate-edge: #94A3B8;
+      --copper: #B87333;
+      --conductor: linear-gradient(90deg, #4A280F 0%, #B87333 22%, #FFE6C8 50%, #B87333 78%, #4A280F 100%);
+      --platinum: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 49%, #CBD5E1 51%, #F1F5F9 100%);
       --sand: #E2BA9E;
-      --ink: #161C22;
-      --copper-ink: #986447;
+      --ink: #111318;
+      --copper-ink: #9A5A20;
       --oxide: #04100D;
       --oxide-deep: #020907;
       --oxide-raised: #0A1C17;
@@ -38,14 +45,14 @@
       --ver-green: #4A7C59;
       --gap-red: #C0392B;
       --burgundy: #8B3A3A;
-      --sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      --mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
       --serif: 'Cormorant Garamond', Garamond, Georgia, serif;
     }
 
     body {
-      background: var(--white);
-      color: var(--slate);
+      background: var(--porcelain);
+      color: var(--ink);
       font-family: var(--sans);
       min-height: 100vh;
       display: flex;
@@ -54,10 +61,10 @@
 
     :focus-visible { outline: 2px solid var(--copper-ink); outline-offset: 2px; }
 
-    /* ── Top rule: the Conductor's Line — solid Sovereign Copper, never a gradient ── */
+    /* ── Top rule: the Conductor's Line, specular on screen ── */
     .top-rule {
       height: 2px;
-      background: var(--copper);
+      background: var(--conductor);
       flex-shrink: 0;
     }
 
@@ -67,7 +74,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 20px 48px;
-      border-bottom: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--steel-line);
     }
 
     /* The wordmark and descriptor are artwork, never live text. */
@@ -94,7 +101,7 @@
     .hero {
       text-align: center;
       padding: 72px 48px 56px;
-      border-bottom: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--steel-line);
     }
 
     .hero-date {
@@ -117,10 +124,11 @@
 
     .hero-title {
       font-family: var(--sans);
-      font-size: clamp(31px, 1.35rem + 2.4vw, 49px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
+      font-size: clamp(30px, 1.2rem + 2.6vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      text-transform: uppercase;
       color: var(--ink);
       margin-bottom: 16px;
     }
@@ -132,20 +140,22 @@
     .hero-sub {
       font-family: var(--mono);
       font-size: 12px;
-      color: var(--steel-dark);
-      letter-spacing: 0.06em;
+      color: var(--aethel);
+      letter-spacing: 0.04em;
       margin-bottom: 40px;
     }
 
     /* ── Search bar ── */
     .search-wrap {
       display: flex;
-      gap: 0;
-      max-width: 640px;
+      gap: 6px;
+      max-width: 720px;
       margin: 0 auto;
-      border: 1px solid var(--ironclad);
-      border-radius: 2px;
-      overflow: hidden;
+      padding: 6px;
+      background: var(--plate);
+      border: 1px solid var(--plate-edge);
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(15,23,42,.10);
       transition: border-color 0.2s;
     }
 
@@ -154,10 +164,10 @@
     .search-input {
       flex: 1;
       min-width: 0;
-      background: #fff;
+      background: transparent;
       border: none;
       outline: none;
-      padding: 14px 20px;
+      padding: 14px 16px;
       font-family: var(--mono);
       font-size: 13px;
       color: var(--ink);
@@ -166,47 +176,53 @@
 
     .search-input::placeholder { color: var(--steel-dark); opacity: 0.8; }
 
-    /* CTA: Sovereign Copper fill with Ink text (4.81:1). White on copper fails. */
+    /* Primary button: Liquid Platinum with Ink text. */
     .search-btn {
-      background: var(--copper);
-      border: none;
+      background: var(--platinum);
+      color: var(--ink);
+      border: 1px solid var(--plate-edge);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px rgba(15,23,42,.14);
       padding: 14px 28px;
       font-family: var(--sans);
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink);
       cursor: pointer;
-      transition: opacity 0.2s;
+      transition: filter 0.15s;
       white-space: nowrap;
     }
 
-    .search-btn:hover { opacity: 0.9; }
+    .search-btn:hover { filter: brightness(1.03); }
 
     /* ── Three option cards ── */
     .options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--hairline);
-      border-bottom: 1px solid var(--hairline);
+      gap: 16px;
+      width: 100%;
+      max-width: 1376px;
+      margin: 0 auto;
+      padding: 48px 48px 0;
     }
 
     .option-card {
-      background: var(--white);
-      padding: 40px 36px;
+      background: var(--plate);
+      border: 1px solid var(--steel-line);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 16px rgba(15,23,42,.08);
+      padding: 32px;
       cursor: pointer;
       text-decoration: none;
       color: inherit;
       display: block;
-      border-top: 2px solid transparent;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .option-card:hover {
-      background: var(--steel-light);
-      border-top-color: var(--copper);
+      border-color: var(--plate-edge);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 24px rgba(15,23,42,.14);
     }
 
     .option-num {
@@ -221,17 +237,17 @@
 
     .option-title {
       font-family: var(--sans);
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.005em;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--ink);
       line-height: 1.25;
       margin-bottom: 12px;
     }
 
     .option-desc {
-      font-size: 14px;
-      color: var(--steel-dark);
+      font-size: 15px;
+      color: var(--aethel);
       line-height: 1.6;
       margin-bottom: 16px;
     }
@@ -246,32 +262,31 @@
 
     /* ── Result panel ── */
     .result-wrap {
-      max-width: 760px;
+      max-width: 880px;
       margin: 48px auto;
       padding: 0 48px;
       width: 100%;
     }
 
-    /* The result is an Evidentiary Well (Plane 3): Oxide ground, receipt state with
-       a glyph and a label. */
+    /* The result is an Evidentiary Well (Plane 3): a recessed Oxide chamber. Receipt
+       state is a tile with its glyph, and a label in Porcelain; it never leaves the well. */
     .result-box {
       background: var(--oxide);
-      color: var(--white);
+      color: var(--porcelain);
       border: 1px solid var(--oxide-edge);
-      border-top: 2px solid var(--ver-green);
-      padding: 32px 36px;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 4px var(--oxide-deep), inset 0 12px 28px rgba(0,0,0,.65);
+      padding: 36px 40px;
       display: none;
     }
 
-    .result-box.failed { border-top-color: var(--gap-red); }
-    .result-box.neutral { border-top-color: var(--oxide-edge); }
-
     /* A software error is not a receipt state. Light ground, Error Burgundy. */
     .result-box.error {
-      background: var(--white);
-      color: var(--slate);
-      border: 1px solid var(--hairline);
-      border-top: 2px solid var(--burgundy);
+      background: var(--plate);
+      color: var(--ink);
+      border: 1px solid var(--burgundy);
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(15,23,42,.08);
     }
 
     .result-box.visible { display: block; }
@@ -283,32 +298,32 @@
       margin-bottom: 24px;
     }
 
-    /* State glyph: a disc that carries the mark, so state is never colour alone. */
+    /* State tile: the colour at full strength with its glyph, so state is never colour alone. */
     .result-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      border-radius: 3px;
       background: var(--ver-green);
       color: var(--oxide);
       font-family: var(--sans);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 22px;
+      line-height: 28px;
       text-align: center;
       flex-shrink: 0;
     }
 
     .result-dot::after { content: '\2713'; }
-    .result-dot.fail { background: var(--gap-red); color: var(--white); }
+    .result-dot.fail { background: var(--gap-red); color: var(--porcelain); }
     .result-dot.fail::after { content: '\2715'; }
-    .result-box.error .result-dot { background: var(--burgundy); color: var(--white); }
+    .result-box.error .result-dot { background: var(--burgundy); color: var(--porcelain); }
     .result-dot.none { display: none; }
 
     .result-status {
       font-family: var(--sans);
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.005em;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       color: inherit;
     }
 
@@ -341,10 +356,21 @@
       letter-spacing: 0.04em;
     }
 
-    .check-item.pass { color: var(--ver-green); }
-    .check-item.fail { color: var(--gap-red); }
+    /* Label in Porcelain; the state colour stays in the tile, where it reads. */
+    .check-item.pass, .check-item.fail { color: var(--porcelain); }
 
-    .check-icon { font-size: 13px; }
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .check-item.pass .check-icon { background: var(--ver-green); color: var(--oxide); }
+    .check-item.fail .check-icon { background: var(--gap-red); color: var(--porcelain); }
 
     .result-meta {
       margin-top: 20px;
@@ -356,7 +382,7 @@
       gap: 16px;
     }
 
-    .result-box.error .result-meta { border-top-color: var(--hairline); }
+    .result-box.error .result-meta { border-top-color: var(--steel-line); }
 
     .result-meta-text {
       font-family: var(--mono);
@@ -379,7 +405,7 @@
       text-transform: uppercase;
       color: var(--sand);
       cursor: pointer;
-      border-radius: 2px;
+      border-radius: 10px;
       text-decoration: none;
       transition: background 0.15s;
       display: none;
@@ -399,11 +425,11 @@
 
     .seal-pair.visible { display: flex; }
 
-    /* The dark seal is Nocturne Slate; the light seal is Architectural White. Neither
+    /* The dark seal is Obsidian; the light seal is Porcelain. Neither
        carries a state colour: the check count and its glyph speak for themselves. */
     .seal-inline {
       flex: 1;
-      background: var(--slate);
+      background: var(--obsidian);
       border: 1px solid var(--aethel);
       border-top: 2px solid var(--copper);
       padding: 16px;
@@ -412,8 +438,8 @@
     }
 
     .seal-inline.light {
-      background: var(--white);
-      border-color: var(--hairline);
+      background: var(--porcelain);
+      border-color: var(--steel-line);
       border-top-color: var(--copper);
     }
 
@@ -432,7 +458,7 @@
       user-select: none;
     }
 
-    .seal-inline.light::after { color: rgba(152,100,71,0.08); }
+    .seal-inline.light::after { color: rgba(154,90,32,0.08); }
 
     .seal-inline-eyebrow {
       font-family: var(--mono);
@@ -463,9 +489,9 @@
       height: 80px;
       flex-shrink: 0;
       display: block;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--steel-line);
       padding: 2px;
-      background: var(--white);
+      background: var(--porcelain);
     }
 
     .seal-inline-text { flex: 1; min-width: 0; }
@@ -473,12 +499,12 @@
     .seal-inline-stmt {
       font-family: var(--sans);
       font-size: 12px;
-      color: var(--white);
+      color: var(--porcelain);
       line-height: 1.45;
       margin-bottom: 6px;
     }
 
-    .seal-inline.light .seal-inline-stmt { color: var(--slate); }
+    .seal-inline.light .seal-inline-stmt { color: var(--ink); }
 
     .seal-inline-id {
       font-family: var(--mono);
@@ -509,7 +535,7 @@
       border-top: 1px solid var(--aethel);
     }
 
-    .seal-inline.light .seal-inline-footer { border-top-color: var(--hairline); }
+    .seal-inline.light .seal-inline-footer { border-top-color: var(--steel-line); }
 
     /* Compact lockup artwork (minimum 17px tall on screen). */
     .seal-inline-brand { display: inline-flex; line-height: 0; }
@@ -579,11 +605,11 @@
       border: 1px solid var(--oxide-edge);
     }
 
-    /* ── Footer: Nocturne Slate, the lockup on Nocturne ── */
+    /* ── Footer: Obsidian, with the lockup on Obsidian ── */
     footer {
       margin-top: auto;
-      padding: 24px 48px;
-      background: var(--slate);
+      padding: 32px 48px;
+      background: var(--obsidian);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -603,18 +629,19 @@
     /* ── Mode toggle (Receipt / Claim) ── */
     .mode-toggle {
       display: inline-flex;
-      gap: 1px;
+      gap: 4px;
       margin: 0 auto 22px;
-      border: 1px solid var(--hairline);
-      border-radius: 2px;
-      overflow: hidden;
-      background: var(--hairline);
+      padding: 4px;
+      border: 1px solid var(--steel-line);
+      border-radius: 12px;
+      background: var(--steel-light);
     }
 
     .mode-btn {
-      background: var(--white);
-      border: none;
-      padding: 9px 22px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 20px;
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 500;
@@ -625,9 +652,9 @@
       transition: color 0.15s, background 0.15s;
     }
 
-    .mode-btn.active { color: var(--ink); background: var(--copper); }
+    .mode-btn.active { color: var(--ink); background: var(--platinum); border-color: var(--plate-edge); }
     .mode-btn strong { font-weight: 600; }
-    .mode-btn:not(.active):hover { color: var(--ink); background: var(--steel-light); }
+    .mode-btn:not(.active):hover { color: var(--ink); }
 
     .claim-demo {
       display: none;
@@ -677,21 +704,21 @@
       padding: 14px 18px;
     }
 
-    /* Per-leaf state glyph, same construction as the result disc. */
+    /* Per-leaf state tile, same construction as the result tile. */
     .spine-leaf-dot {
-      width: 16px; height: 16px;
-      border-radius: 50%;
+      width: 18px; height: 18px;
+      border-radius: 3px;
       background: var(--ver-green);
       color: var(--oxide);
       font-size: 10px;
       font-weight: 700;
-      line-height: 16px;
+      line-height: 18px;
       text-align: center;
       flex-shrink: 0;
     }
 
     .spine-leaf-dot::after { content: '\2713'; }
-    .spine-leaf-dot.fail { background: var(--gap-red); color: var(--white); }
+    .spine-leaf-dot.fail { background: var(--gap-red); color: var(--porcelain); }
     .spine-leaf-dot.fail::after { content: '\2715'; }
 
     .spine-leaf-idx {
@@ -708,7 +735,7 @@
       font-family: var(--sans);
       font-size: 15px;
       font-weight: 600;
-      color: var(--white);
+      color: var(--porcelain);
       line-height: 1.25;
     }
 
@@ -733,17 +760,17 @@
       font-family: var(--mono);
       font-size: 11.5px;
       flex-shrink: 0;
-      color: var(--ver-green);
+      color: var(--porcelain);
     }
-
-    .spine-leaf-verdict.fail { color: var(--gap-red); }
 
     @media (max-width: 768px) {
       header { padding: 16px 24px; }
       .header-tag { display: none; }
       .hero { padding: 48px 24px 40px; }
-      .options { grid-template-columns: 1fr; }
+      .options { grid-template-columns: 1fr; padding: 32px 24px 0; }
       .result-wrap { padding: 0 24px; }
+      .result-box { padding: 28px 24px; }
+      .result-meta { flex-wrap: wrap; }
       .checks-grid { grid-template-columns: repeat(2, 1fr); }
       .spine-leaf-time { display: none; }
       .seal-pair.visible { flex-direction: column; }
@@ -756,7 +783,7 @@
 <div class="top-rule"></div>
 
 <header>
-  <a href="/" class="brand" aria-label="AXEUM — Registry of Record"><img src="/branding/axeum-lockup-full_on-white_small.svg" alt="AXEUM Registry of Record" width="147" height="44" /></a>
+  <a href="/" class="brand" aria-label="AXEUM — Registry of Record"><img src="/branding/axeum-lockup-full_on-white_small_screen.svg" alt="AXEUM Registry of Record" width="147" height="44" /></a>
   <span class="header-tag">Public verification</span>
 </header>
 
@@ -764,7 +791,7 @@
   <div class="hero-date" id="heroDate"></div>
   <div class="hero-eyebrow">Independent Verification</div>
   <h1 class="hero-title">Verify <span id="heroWord" class="mark">a Receipt of Record&trade;</span>.<br>No account required.</h1>
-  <p class="hero-sub">Hardware-signed &nbsp;·&nbsp; RSA-4096 &nbsp;·&nbsp; FIPS 140-2 &nbsp;·&nbsp; FRE 902(14) self-authenticating</p>
+  <p class="hero-sub">Hardware-signed &nbsp;·&nbsp; RSA-4096 &nbsp;·&nbsp; FIPS 140-2 &nbsp;·&nbsp; Architected to FRE 902(13)/(14)</p>
   <div class="mode-toggle">
     <button type="button" class="mode-btn active" id="modeReceipt" onclick="setMode('receipt')"><strong>Receipt of Record&trade;</strong></button>
     <button type="button" class="mode-btn" id="modeClaim" onclick="setMode('claim')">Claim &nbsp;·&nbsp; Visit Spine</button>
@@ -867,7 +894,7 @@
 </div>
 
 <footer>
-  <span class="footer-brand"><img src="/branding/axeum-lockup-full_on-nocturne.svg" alt="AXEUM Registry of Record" width="190" height="57" /></span>
+  <span class="footer-brand"><img src="/branding/axeum-lockup-full_on-nocturne_screen.svg" alt="AXEUM Registry of Record" width="190" height="57" /></span>
   <span class="footer-mono">RSASSA-PSS &nbsp;·&nbsp; SHA-256 &nbsp;·&nbsp; RFC 3161 TSA &nbsp;·&nbsp; FRE 902(14)</span>
 </footer>
 
@@ -1014,11 +1041,11 @@
       const drawQr = (elId, light) => {
         const el = document.getElementById(elId);
         QRCode.toCanvas(el, verifyUrl,
-          { width: 296, margin: 2, color: { dark: '#161C22', light } },
+          { width: 296, margin: 2, color: { dark: '#111318', light } },
           () => { el.style.width = '80px'; el.style.height = '80px'; });
       };
-      drawQr('sealQrDark', '#F5F5F7');
-      drawQr('sealQrLight', '#F5F5F7');
+      drawQr('sealQrDark', '#F4F6F9');
+      drawQr('sealQrLight', '#F4F6F9');
       sealPair.classList.add('visible');
     } else {
       sealBtn.classList.remove('visible');

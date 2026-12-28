@@ -1,5 +1,12 @@
 # HISTORY — axeum-verify
 
+## 2026-12-28 — Brand Identity v4.0
+
+- Re-skin of the verify and seal pages: colours, type, plates, buttons, lockups, favicon.
+  QR codes are Ink on Porcelain. Verification logic unchanged.
+- "FRE 902(14) self-authenticating" became "Architected to FRE 902(13)/(14)" (CEO,
+  2026-12-28).
+
 ## 2026-12-01 — Brand Identity v3.1, seal fixes, Receipt of Record wording
 
 Actor: marketing-agent (MKT), on CEO instruction. Four commits on `master`, all on
