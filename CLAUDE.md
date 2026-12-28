@@ -22,9 +22,11 @@ the Technology lane.
 - Seals carry no state colour: glyph + label only. Receipt-state colours appear only
   on Oxide.
 
-## Brand (COM-007 v3.1.0)
+## Brand (COM-007 v4.0.0, applied 2026-12-28)
 
-White leads; Plex Sans/Mono, Cormorant 600 only for wordmark/seal monogram; CTA is
-Sovereign Copper with Ink text; lockup is artwork from `public/branding/`. Wording:
-"Receipt of Record", never "Execution Receipt" (CEO 2026-12-01; EXECUTION RECEIPTS is
-a pending trademark, response due 2026-12-28).
+Porcelain leads, Obsidian is the dark field; Inter and JetBrains Mono, Cormorant only for
+wordmark/seal monogram; primary button is Liquid Platinum with Ink text; lockup is artwork
+from `public/branding/` (`_screen` files carry the specular line). Wording: "Receipt of
+Record", never "Execution Receipt" (CEO 2026-12-01; EXECUTION RECEIPTS is a pending
+trademark, response due 2026-12-28). "Architected to FRE 902(13)/(14)", never
+"self-authenticating" (CEO 2026-12-28).
