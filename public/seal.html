@@ -6,32 +6,38 @@
   <title>Cover Seal — Axeum Technologies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
-    /* AXEUM Brand Identity v3.1. The seal travels on documents, so it carries no state
+    /* AXEUM Brand Identity v4.0. The seal travels on documents, so it carries no state
        colour: the check count, a glyph and a label say what verification returned. */
     :root {
-      --white: #F5F5F7;
-      --slate: #262D33;
+      --porcelain: #F4F6F9;
+      --plate: #FFFFFF;
+      --obsidian: #0B101D;
+      --obsidian-lift: #16203A;
       --aethel: #404C56;
       --steel-mid: #B8C1CA;
       --steel-dark: #586570;
-      --hairline: #D9DEE3;
-      --copper: #B27B5C;
+      --steel-line: #D5DBE2;
+      --plate-edge: #94A3B8;
+      --copper: #B87333;
+      --conductor: linear-gradient(90deg, #4A280F 0%, #B87333 22%, #FFE6C8 50%, #B87333 78%, #4A280F 100%);
+      --platinum: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 49%, #CBD5E1 51%, #F1F5F9 100%);
       --sand: #E2BA9E;
-      --ink: #161C22;
-      --copper-ink: #986447;
-      --sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      --mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      --ink: #111318;
+      --copper-ink: #9A5A20;
+      --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
       --serif: 'Cormorant Garamond', Garamond, Georgia, serif;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: var(--white);
-      color: var(--slate);
+      background: var(--porcelain);
+      color: var(--ink);
       font-family: var(--sans);
       display: flex;
       flex-direction: column;
@@ -55,14 +61,14 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
-      border-radius: 2px;
+      border-radius: 10px;
     }
 
-    /* CTA: Sovereign Copper fill with Ink text. */
-    .btn-primary { background: var(--copper); color: var(--ink); }
-    .btn-secondary { background: transparent; color: var(--slate); border: 1px solid var(--steel-dark); }
+    /* Primary button: Liquid Platinum with Ink text. */
+    .btn-primary { background: var(--platinum); color: var(--ink); border-color: var(--plate-edge); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--steel-dark); }
 
     .receipt-hint {
       font-family: var(--mono);
@@ -71,10 +77,10 @@
       letter-spacing: 0.06em;
     }
 
-    /* ── The seal card (dark: Nocturne Slate) ── */
+    /* ── The seal card (dark: Obsidian) ── */
     .seal {
       width: 320px;
-      background: var(--slate);
+      background: var(--obsidian);
       border: 1px solid var(--aethel);
       border-top: 3px solid var(--copper);
       padding: 24px;
@@ -122,13 +128,13 @@
       width: 82px;
       height: 82px;
       flex-shrink: 0;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--steel-line);
       padding: 3px;
       display: block;
     }
 
-    .qr-dark  { background: var(--white); }
-    .qr-light { background: var(--white); }
+    .qr-dark  { background: var(--porcelain); }
+    .qr-light { background: var(--porcelain); }
 
     .seal-text {
       flex: 1;
@@ -139,7 +145,7 @@
       font-family: var(--sans);
       font-size: 13px;
       font-weight: 400;
-      color: var(--white);
+      color: var(--porcelain);
       line-height: 1.5;
       margin-bottom: 10px;
     }
@@ -207,11 +213,11 @@
       margin-left: 4px;
     }
 
-    /* ── Light seal: Architectural White ── */
+    /* ── Light seal: Porcelain ── */
     .seal-light {
       width: 320px;
-      background: var(--white);
-      border: 1px solid var(--hairline);
+      background: var(--porcelain);
+      border: 1px solid var(--steel-line);
       border-top: 3px solid var(--copper);
       padding: 24px;
       position: relative;
@@ -226,7 +232,7 @@
       font-family: var(--serif);
       font-size: 120px;
       font-weight: 600;
-      color: rgba(152,100,71,0.08);
+      color: rgba(154,90,32,0.08);
       line-height: 1;
       pointer-events: none;
       -webkit-user-select: none;
@@ -234,10 +240,10 @@
     }
 
     .seal-light .seal-eyebrow { color: var(--copper-ink); }
-    .seal-light .seal-statement { color: var(--slate); }
+    .seal-light .seal-statement { color: var(--ink); }
     .seal-light .seal-receipt-id { color: var(--copper-ink); }
     .seal-light .seal-verify { color: var(--steel-dark); }
-    .seal-light .seal-divider { background: var(--hairline); }
+    .seal-light .seal-divider { background: var(--steel-line); }
     .seal-light .check-glyph,
     .seal-light .checks-label { color: var(--copper-ink); }
 
@@ -344,11 +350,11 @@
   const drawQr = (elId, light) => {
     const el = document.getElementById(elId);
     QRCode.toCanvas(el, verifyUrl,
-      { width: 296, margin: 2, color: { dark: '#161C22', light } },
+      { width: 296, margin: 2, color: { dark: '#111318', light } },
       () => { el.style.width = '82px'; el.style.height = '82px'; });
   };
-  drawQr('qrCanvas', '#F5F5F7');
-  drawQr('qrCanvasLight', '#F5F5F7');
+  drawQr('qrCanvas', '#F4F6F9');
+  drawQr('qrCanvasLight', '#F4F6F9');
 
   // The check count MUST come from a live verification, never from static text.
   // This page previously printed "6/6 checks" for every receipt it was ever
