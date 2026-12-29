@@ -25,7 +25,7 @@ the Technology lane.
 ## Brand (COM-007 v4.0.0, applied 2026-12-28)
 
 Porcelain leads, Obsidian is the dark field; Inter and JetBrains Mono, Cormorant only for
-wordmark/seal monogram; primary button is Liquid Platinum with Ink text; lockup is artwork
+wordmark/seal monogram; primary button is polished copper with Ink text, second is brushed platinum; lockup is artwork
 from `public/branding/` (`_screen` files carry the specular line). Wording: "Receipt of
 Record", never "Execution Receipt" (CEO 2026-12-01; EXECUTION RECEIPTS is a pending
 trademark, response due 2026-12-28). "Architected to FRE 902(13)/(14)", never
